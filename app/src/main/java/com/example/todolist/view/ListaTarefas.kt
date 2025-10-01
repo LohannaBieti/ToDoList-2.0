@@ -21,9 +21,11 @@ import androidx.navigation.NavController
 import com.example.todolist.ui.theme.Purple40
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.unit.dp
 import com.example.todolist.itemLista.ItemTarefa
 import com.example.todolist.model.Tarefa
+import com.example.todolist.repository.TarefasRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -31,6 +33,9 @@ import com.example.todolist.model.Tarefa
 fun ListaTarefas(
     navController: NavController
 ) {
+
+    val tarefasRepository = TarefasRepository()
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -87,11 +92,13 @@ fun ListaTarefas(
             )
         )
 
+        val listaTarefa = tarefasRepository.listarTarefas().collectAsState(mutableListOf()).value
+
         LazyColumn (
             modifier = Modifier.padding(0.dp, 100.dp, 0.dp, 0.dp),
         ) {
             itemsIndexed(listaTarefas){ position, _ ->
-                ItemTarefa(position, listaTarefas)
+                ItemTarefa(position = position, listaTarefas = listaTarefas)
             }
         }
 

@@ -180,13 +180,13 @@ fun AddTarefa(
                             mensagem = false
                         }else if (prioridade == "baixa"){
                             mensagem = true
-                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 1)
+                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 0)
                         } else if (prioridade == "media"){
                             mensagem = true
-                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 2)
+                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 1)
                         } else if (prioridade == "alta"){
                             mensagem = true
-                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 3)
+                            tarefasRepository.salvarTarefa(tituloTarefa, descricaoTarefa, 2)
                         }
                     }
 
